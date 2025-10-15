@@ -1,0 +1,62 @@
+# news.http
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiaWF0IjoxNzYwNTQ4MzcxLCJleHAiOjE3NjA1NDg5NzF9.bUgp7ApYeRj7DYY4ycltvDTEhyib12bYCZ_KbmZbzcI
+@baseUrl = http://localhost:3000
+
+### ================== PETICIONES SIN TOKEN (PÚBLICAS) ==================
+
+### Obtener todas las noticias (SIN token)
+GET {{baseUrl}}/api/news/public
+
+### Obtener noticia por ID (SIN token)
+GET {{baseUrl}}/api/news/public/1
+
+### Crear una nueva noticia (SIN token)
+POST {{baseUrl}}/api/news/public
+Content-Type: application/json
+
+{
+  "title": "Nuevo descubrimiento en inteligencia artificial",
+  "content": "Investigadores revelan un nuevo modelo de IA con capacidades avanzadas.",
+  "author_id": 1,
+  "status": "ACTIVE"
+}
+
+### Actualizar una noticia (SIN token)
+PATCH {{baseUrl}}/api/news/public/1
+Content-Type: application/json
+
+{
+  "title": "Descubrimiento actualizado en IA",
+  "content": "Se revelan nuevos avances en el modelo de IA anunciado previamente.",
+  "author_id": 1,
+  "status": "ACTIVE"
+}
+
+### Eliminar físicamente (SIN token)
+DELETE {{baseUrl}}/api/news/public/1
+
+### Eliminar lógicamente (SIN token)
+DELETE {{baseUrl}}/api/news/public/1/logic
+
+
+### ================== PETICIONES CON AUTENTICACIÓN ==================
+
+### Obtener todas las noticias (CON token)
+GET {{baseUrl}}/api/news
+Authorization: Bearer {{token}}
+
+### Crear noticia (CON token)
+POST {{baseUrl}}/api/news
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Noticia protegida",
+  "content": "Contenido solo para pruebas con token.",
+  "author_id": 1,
+  "status": "ACTIVE"
+}
+
+### Eliminar (CON token)
+DELETE {{baseUrl}}/api/news/1
+Authorization: Bearer {{token}}

@@ -1,0 +1,11 @@
+### refreshToken.http
+
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiaWF0IjoxNzYwNTQ4MzcxLCJleHAiOjE3NjA1NDg5NzF9.bUgp7ApYeRj7DYY4ycltvDTEhyib12bYCZ_KbmZbzcI
+
+### ================== RUTAS SIN AUTENTICACIÓN ==================
+
+### Obtener todos los refresh tokens
+GET {{baseUrl}}/refresk-token
+
+### ================== RUTAS CON AUTENTICACIÓN ==================

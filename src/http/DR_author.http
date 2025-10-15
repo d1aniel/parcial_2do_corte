@@ -1,0 +1,44 @@
+# authors.http
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiaWF0IjoxNzYwNTQ4MzcxLCJleHAiOjE3NjA1NDg5NzF9.bUgp7ApYeRj7DYY4ycltvDTEhyib12bYCZ_KbmZbzcI
+@baseUrl = http://localhost:3000
+
+### ================== PETICIONES SIN TOKEN ==================
+
+### Obtener todos los autores (SIN token)
+GET {{baseUrl}}/api/authors/public
+
+### Obtener autor por ID (SIN token)
+GET {{baseUrl}}/api/authors/public/1
+
+### Crear un nuevo autor (SIN token)
+POST {{baseUrl}}/api/authors/public
+Content-Type: application/json
+
+{
+  "name": "Gabriel García Márquez",
+  "email": "gabo@example.com",
+  "bio": "Autor colombiano, ganador del Premio Nobel de Literatura.",
+  "status": "ACTIVE"
+}
+
+### ================== RUTAS CON AUTENTICACIÓN ==================
+
+### Obtener todos los autores (CON token)
+GET {{baseUrl}}/api/authors
+Authorization: Bearer {{token}}
+
+### Obtener autor por ID (CON token)
+GET {{baseUrl}}/api/authors/18
+Authorization: Bearer {{token}}
+
+### Crear un autor (CON token)
+POST {{baseUrl}}/api/authors
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Nuevo Autor",
+  "email": "nuevo@example.com",
+  "bio": "Biografía ejemplo",
+  "status": "ACTIVE"
+}
